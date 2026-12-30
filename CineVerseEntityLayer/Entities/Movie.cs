@@ -32,9 +32,9 @@ namespace CineVerse.EntityLayer.Entities
         public bool MovieIsTrending { get; set; }
         public bool MovieStatus { get; set; }
         public DateTime MovieCreatedDate { get; set; }
-
-        public int GenreId { get; set; } 
-        public Genre Genre { get; set; }
+        public List<MovieGenre> MovieGenres { get; set; }
+        public List<MovieActor> MovieActors { get; set; }
+        public List<Review> Reviews { get; set; }
 
     }
 }

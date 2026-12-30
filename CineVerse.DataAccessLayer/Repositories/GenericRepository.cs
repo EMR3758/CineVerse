@@ -1,8 +1,10 @@
 ﻿using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.DataAccessLayer.Context;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -10,7 +12,7 @@ namespace CineVerse.DataAccessLayer.Repositories
 {
     public class GenericRepository<T> : IGenericDal<T> where T : class
     {
-        private readonly CineverseContext _context;
+        protected readonly CineverseContext _context;
 
         public GenericRepository(CineverseContext context)
         {
@@ -33,6 +35,15 @@ namespace CineVerse.DataAccessLayer.Repositories
         {
             return _context.Set<T>().Find(id);
 
+        }
+
+        public List<T> GetListByFilter(Expression<Func<T, bool>> filter)
+        {
+           return _context.Set<T>().AsNoTracking().Where(filter).ToList();
+        }
+        public bool Any(Expression<Func<T, bool>> filter)
+        {
+            return _context.Set<T>().Any(filter);
         }
 
         public void Insert(T entity)
